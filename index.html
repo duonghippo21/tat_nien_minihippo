@@ -111,10 +111,10 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .hero .pic svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .cap{z-index:2}
-.hero .cap{position:absolute;inset:0;padding:60px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero .cap{position:absolute;inset:0;padding:24% 22px 40px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .hero h1{font-size:clamp(48px,14vw,72px);font-weight:900;margin:6px 0 14px;line-height:1.2;letter-spacing:.01em}
 .hero h1.gold,.inner h1.gold{background:none;color:#fff;-webkit-text-fill-color:#fff;filter:drop-shadow(0 3px 0 #4a0a10) drop-shadow(0 0 16px rgba(255,230,170,.65))}
-.hero .lgtop{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:56px;height:56px;z-index:3}
+.hero .lgtop{width:60px;height:60px;margin-bottom:14px}
 .hero .cap .kick{margin-bottom:6px;line-height:1.6}
 .hero .cap .kick::before{display:none}
 .hero .sl{font:400 36px/1.5 "Great Vibes",cursive;color:#fff3cf;text-shadow:0 2px 10px #0008}
@@ -133,10 +133,10 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
       <rect x="0" y="456" width="400" height="44" fill="#2a040a"/><rect x="0" y="454" width="400" height="3" fill="#e5c06b"/>
     </svg>
     <canvas id="heroFx" aria-hidden="true"></canvas>
-    <span class="lg lgtop" role="img" aria-label="Logo Mini Hippo"></span>
     <div class="cap">
+      <span class="lg lgtop" role="img" aria-label="Logo Mini Hippo"></span>
       <div class="kick" style="color:#ffe7a8;font-size:14px">MINI HIPPO TRÂN TRỌNG KÍNH MỜI</div>
-      <h1 class="gold">Tất niên 2026</h1>
+      <h1 class="gold">Tất Niên 2026</h1>
       <div class="sl">Một năm cùng làm, một tối cùng vui</div>
     </div>
   </div>
@@ -291,7 +291,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .empty{color:var(--mute);text-align:center;padding:26px 10px;border:1.5px dashed var(--line);border-radius:16px}
 </style>
 <section class="band wishes">
-  <div class="rv"><div class="kick">SỔ LỜI CHÚC</div><h2>Gửi nhau đôi lời</h2>
+  <div class="rv"><div class="kick"></div><h2>Lời chúc từ mọi người</h2>
   <div class="list" id="wishList"><div class="empty">Chưa có lời chúc nào. Bạn gửi lời chúc đầu tiên trong form xác nhận nhé!</div></div></div>
 </section>
 
@@ -306,7 +306,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 </style>
 <footer class="foot">
   <h3 style="display:flex;align-items:center;gap:10px;color:var(--red)"><span class="lg" style="width:40px;height:40px"></span>Mini Hippo</h3>
-  <p>Cảm ơn bạn đã là một phần của năm 2026. Hẹn gặp ở tiệc!</p>
+  <p>Cảm ơn bạn đã là một phần của năm 2026. Hẹn gặp nhau ở buổi tiệc!</p>
   <nav><a href="#top">↑ Lên đầu thiệp</a><a href="#info">Thông tin sự kiện</a><a href="#rsvp">Xác nhận tham dự</a></nav>
   <div class="ct">Cần hỗ trợ, liên hệ BTC: <b id="contactName"></b> <span id="contactPhone"></span>
     <div style="margin-top:14px"><a class="btn" id="fbBtn" target="_blank" rel="noopener" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"/></svg>Nhắn Facebook Thảo Nhi</a></div></div>
@@ -384,7 +384,7 @@ const pol = (i) => { const u = pics.length ? pics[i % pics.length] : ''; const r
   return `<div class="pol" style="--r:${r}"><div class="im">${u?`<img alt="" src="${esc(u)}" loading="lazy">`:'<svg><use href="#hippo"/></svg>'}</div><span>${u?'':caps[i%caps.length]}</span></div>`; };
 const row = off => { const one = Array.from({length:6},(_,i)=>pol(i+off)).join(''); return one + one; };
 $('mq1').innerHTML = row(0); $('mq2').innerHTML = row(3);
-$('prog').innerHTML = CONFIG.program.map(([t,h,d],i)=>`<li><b class="t">${esc(t || '…')}</b><i class="dot"></i><div class="bd"><div class="step">BƯỚC ${i+1}</div><strong>${esc(h)}</strong><span>${esc(d)}</span></div></li>`).join('');
+$('prog').innerHTML = CONFIG.program.map(([t,h,d],i)=>`<li><b class="t">${esc(t || '…')}</b><i class="dot"></i><div class="bd"><strong>${esc(h)}</strong><span>${esc(d)}</span></div></li>`).join('');
 
 /* hiện dần khi cuộn */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
