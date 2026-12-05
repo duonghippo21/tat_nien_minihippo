@@ -21,7 +21,7 @@ body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.65 "Be Vietnam
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 12px}
 h2{font-size:clamp(30px,8vw,40px);font-weight:900}
 p{margin:0 0 12px}
-.gold{padding-block:.18em .06em;background:linear-gradient(180deg,#fff1c4,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{padding-block:.18em .06em;background:linear-gradient(180deg,#fffdf0 0%,#fff0b8 30%,#ffd66e 62%,#f0b440 100%);filter:drop-shadow(0 2px 0 #4a0a10) drop-shadow(0 0 12px rgba(255,214,120,.6));-webkit-background-clip:text;background-clip:text;color:transparent}
 .wrap{max-width:540px;margin:0 auto;background:var(--cream);box-shadow:0 0 90px #000a;position:relative}
 .band{padding:56px 22px}
 .kick{font:600 13px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;color:var(--gold2);margin-bottom:10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
@@ -112,8 +112,11 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .hero .pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .cap{z-index:2}
 .hero .cap{position:absolute;inset:0;padding:60px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.hero h1{font-size:clamp(44px,13vw,64px);font-weight:900;margin:0}
-.hero .sl{font:400 34px "Great Vibes",cursive;color:#f6e1b0}
+.hero h1{font-size:clamp(48px,14vw,72px);font-weight:900;margin:6px 0 14px;line-height:1.2;letter-spacing:.01em}
+.hero .lgtop{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:56px;height:56px;z-index:3}
+.hero .cap .kick{margin-bottom:6px;line-height:1.6}
+.hero .cap .kick::before{display:none}
+.hero .sl{font:400 36px/1.5 "Great Vibes",cursive;color:#fff3cf;text-shadow:0 2px 10px #0008}
 </style>
 <section class="hero">
   <div class="pic" id="heroPic">
@@ -129,8 +132,9 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
       <rect x="0" y="456" width="400" height="44" fill="#2a040a"/><rect x="0" y="454" width="400" height="3" fill="#e5c06b"/>
     </svg>
     <canvas id="heroFx" aria-hidden="true"></canvas>
+    <span class="lg lgtop" role="img" aria-label="Logo Mini Hippo"></span>
     <div class="cap">
-      <div class="kick" style="color:var(--gold)">MINI HIPPO TRÂN TRỌNG KÍNH MỜI</div>
+      <div class="kick" style="color:#ffe7a8;font-size:14px">MINI HIPPO TRÂN TRỌNG KÍNH MỜI</div>
       <h1 class="gold">Tất niên 2026</h1>
       <div class="sl">Một năm cùng làm, một tối cùng vui</div>
     </div>
