@@ -109,6 +109,8 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .hero .pic{position:relative;aspect-ratio:4/5}
 .hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .pic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .cap{z-index:2}
 .hero .cap{position:absolute;inset:0;padding:60px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .hero h1{font-size:clamp(44px,13vw,64px);font-weight:900;margin:0}
 .hero .sl{font:400 34px "Great Vibes",cursive;color:#f6e1b0}
@@ -126,6 +128,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
       <ellipse cx="200" cy="440" rx="200" ry="40" fill="#2a040a"/>
       <rect x="0" y="456" width="400" height="44" fill="#2a040a"/><rect x="0" y="454" width="400" height="3" fill="#e5c06b"/>
     </svg>
+    <canvas id="heroFx" aria-hidden="true"></canvas>
     <div class="cap">
       <div class="kick" style="color:var(--gold)">MINI HIPPO TRÂN TRỌNG KÍNH MỜI</div>
       <h1 class="gold">Tất niên 2026</h1>
@@ -423,6 +426,42 @@ const loop = t => { if (t - last > 220 && P.length < 160) { add(Math.random()*W,
     cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 6.283); cx.fill(); return p.life > 0 && p.y < H + 20; });
   requestAnimationFrame(loop); };
 if (!calm) requestAnimationFrame(loop);
+
+/* pháo hoa + pháo lửa sân khấu ở đầu thiệp */
+{
+  const c = $('heroFx'), g = c.getContext('2d'), box = $('heroPic');
+  let w = 0, h = 0, k = 1, run = false, rockets = [], parts = [], nextAt = 0;
+  const size = () => { const d = devicePixelRatio || 1, r = box.getBoundingClientRect(); w = r.width; h = r.height; k = h / 500; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  new ResizeObserver(size).observe(box); size();
+  const pal = [['#ffd36b','#fff3c4'],['#ff5a6e','#ffc2cb'],['#ffffff','#fff3c4'],['#ff9f40','#ffe0b0'],['#f6c86a','#ff8fb1'],['#7fd3ff','#ffffff']];
+  const R = (a, b) => a + Math.random() * (b - a);
+  const launch = () => rockets.push({ x: R(.18, .82) * w, y: h * .9, vx: R(-.4, .4) * k, vy: -R(7.2, 9) * k, top: R(.1, .32) * h, c: pal[Math.random() * pal.length | 0] });
+  const boom = r => { const n = 70 + (Math.random() * 40 | 0), sp = R(3.4, 5.4) * k, ring = Math.random() < .35;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283 + R(-.05, .05), v = ring ? sp : sp * Math.sqrt(Math.random());
+      parts.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: R(55, 85), max: 85, c: i % 3 ? r.c[0] : r.c[1], s: R(1.8, 3) * Math.max(k, .7), g: .045 * k, f: .975, tw: Math.random() < .3 }); }
+    parts.push({ flash: 1, x: r.x, y: r.y, life: 10, max: 10, rad: 60 * k }); };
+  const fountain = (fx, t) => { const fy = h * .9;
+    for (let i = 0; i < 5; i++) parts.push({ x: fx + R(-3, 3), y: fy, px: fx, py: fy, vx: R(-.9, .9) * k, vy: -R(4.5, 8.5) * k, life: R(28, 48), max: 48, c: Math.random() < .25 ? '#ffffff' : '#ffcf5a', s: R(.9, 1.8) * Math.max(k, .7), g: .16 * k, f: .99 });
+    const fl = 0.75 + Math.sin(t / 60 + fx) * .15 + Math.random() * .1, rg = g.createRadialGradient(fx, fy, 0, fx, fy - 30 * k, 90 * k * fl);
+    rg.addColorStop(0, 'rgba(255,220,120,.55)'); rg.addColorStop(.4, 'rgba(255,120,40,.25)'); rg.addColorStop(1, 'rgba(255,60,20,0)');
+    g.fillStyle = rg; g.beginPath(); g.ellipse(fx, fy - 30 * k, 60 * k, 110 * k * fl, 0, 0, 6.283); g.fill(); };
+  const frame = t => { if (!run) return;
+    g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
+    if (t > nextAt) { launch(); if (Math.random() < .35) launch(); nextAt = t + R(650, 1300); }
+    fountain(w * .1, t); fountain(w * .9, t);
+    rockets = rockets.filter(r => { const ox = r.x, oy = r.y; r.x += r.vx; r.y += r.vy; r.vy += .09 * k;
+      g.strokeStyle = 'rgba(255,230,170,.9)'; g.lineWidth = 2; g.beginPath(); g.moveTo(ox, oy + 10 * k); g.lineTo(r.x, r.y); g.stroke();
+      if (r.y <= r.top || r.vy >= -.6 * k) { boom(r); return false; } return true; });
+    parts = parts.filter(p => { p.life--;
+      if (p.flash) { g.fillStyle = `rgba(255,240,200,${p.life / p.max * .5})`; g.beginPath(); g.arc(p.x, p.y, p.rad, 0, 6.283); g.fill(); return p.life > 0; }
+      p.px = p.x; p.py = p.y; p.vx *= p.f; p.vy = p.vy * p.f + p.g; p.x += p.vx; p.y += p.vy;
+      const a = Math.max(0, p.life / p.max) * (p.tw && Math.random() < .3 ? .2 : 1);
+      g.globalAlpha = a; g.strokeStyle = p.c; g.lineWidth = p.s; g.lineCap = 'round'; g.beginPath(); g.moveTo(p.px, p.py); g.lineTo(p.x, p.y); g.stroke();
+      return p.life > 0 && p.y < h + 10; });
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(frame); };
+  if (!calm) new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(frame); } else if (!v) run = false; }).observe(box);
+}
 
 /* tên khách */
 const setGuest = n => { n = (n || '').trim(); $('toLine').textContent = n || 'bạn'; $('coverTo').textContent = n ? 'Kính mời ' + n : '';
