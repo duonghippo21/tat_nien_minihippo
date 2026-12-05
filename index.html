@@ -200,25 +200,6 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
   </div>
 </section>
 
-<!-- 4. NHÌN LẠI 2026 -->
-<style>
-.story .st{margin-top:34px}
-.story .ph{height:110px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--red),#4a0711);display:grid;place-items:center;border:1.5px solid var(--gold2)}
-.story .ph:has(img){height:auto;aspect-ratio:16/10}
-.story .ph img{width:100%;height:100%;object-fit:cover}
-.story .ph b{font:900 64px "Playfair Display",serif;color:#e5c06b55}
-.story .yr{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--mute);margin-top:16px}
-.story h3{font-size:28px;font-weight:900;color:var(--red);margin:2px 0 8px}
-.quote{margin-top:40px;text-align:center;font:400 36px/1.2 "Great Vibes",cursive;color:var(--gold2)}
-.sample{font-size:13px;color:var(--mute);font-style:italic}
-</style>
-<section class="band story">
-  <div class="rv"><div class="kick">NHÌN LẠI</div><h2>Từng ngày góp sức, cả năm đáng nhớ</h2>
-  <p class="sample">Nội dung mẫu lấy từ các chiến dịch trong sheet — thay bằng cột mốc và ảnh thật.</p></div>
-  <div id="story"></div>
-  <div class="quote rv">“Cùng nhau cố gắng, cùng nhau tự hào.”</div>
-</section>
-
 <!-- 5. LƯU GIỮ KHOẢNH KHẮC -->
 <style>
 .gal{background:#f3e6cc;color:var(--ink);padding:56px 0;overflow:hidden}
@@ -348,12 +329,6 @@ const CONFIG = {
   contactPhone: '',
   contactFb: 'https://www.facebook.com/ThaoNhiMiniHippo',
   apiUrl: '',                      // link Apps Script /exec — dùng khi thiệp chạy trên Vercel
-  story: [                         // [thời gian, tiêu đề, mô tả, link ảnh]
-    ['Tháng 3/2026', 'Bắt tay cùng USSH', 'Hợp tác CLB sinh viên Nhân văn, mở thêm một thị trường mới cho cả team.', ''],
-    ['Hè 2026', 'Mùa tuyển sinh 2k8', 'Những ngày chạy số liên tục, đón lứa tân sinh viên đầu tiên của năm.', ''],
-    ['Cuối năm 2026', 'MOS online VHU & tiệm photo', 'Thử những cách tiếp cận mới để đến gần sinh viên hơn.', ''],
-    ['Cả năm', 'Những lớp học đầy ắp', 'Phòng Chuyên môn đồng hành cùng từng học viên đến ngày thi.', '']
-  ],
   gallery: [],                     // danh sách link ảnh: ['https://…','https://…']
   program: [                       // [giờ, tiêu đề, mô tả]
     ['17:30', 'Check-in cùng Mini Hippo', 'Gặp gỡ đồng đội và chụp ảnh trước giờ khai mạc.'],
@@ -403,7 +378,6 @@ const tick = () => { const s = Math.max(0, (st - new Date())/1000);
 tick(); setInterval(tick, 1000);
 
 /* nhìn lại, khoảnh khắc, chương trình */
-$('story').innerHTML = CONFIG.story.map(([y,t,d,img],i)=>`<div class="st rv"><div class="ph">${isUrl(img)?`<img alt="${esc(t)}" src="${esc(img)}" loading="lazy">`:`<b>0${i+1}</b>`}</div><div class="yr">${esc(y)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 const pics = CONFIG.gallery.filter(isUrl);
 const caps = ['Check-in', 'Đi trường', 'Họp team', 'Lớp học', 'Sự kiện', 'Cả nhà', 'Ăn mừng', 'Hậu trường'];
 const pol = (i) => { const u = pics.length ? pics[i % pics.length] : ''; const r = ((i*37)%7-3) + 'deg';
