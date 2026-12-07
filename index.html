@@ -63,13 +63,15 @@ p{margin:0 0 12px}
 .stage.open .inner{opacity:0;transform:scale(.96);transition:.5s}
 .val{position:absolute;top:0;left:0;right:0;height:58px;z-index:3;background:radial-gradient(circle at 50% 0,#a81b2d 0 30px,transparent 31px) 0 0/62px 58px repeat-x,linear-gradient(#8f1424,#6a0c18);border-bottom:3px solid var(--gold);transition:transform 1.2s ease .6s}
 .stage.open .val{transform:translateY(-110%)}
-.inner{position:relative;z-index:4;max-width:420px;padding:30px 22px;border:1.5px solid #e5c06b88;border-radius:18px;background:#2a050acc;backdrop-filter:blur(2px)}
+.inner{position:relative;z-index:4;max-width:420px;padding:46px 22px 34px;border:1.5px solid #e5c06b88;border-radius:18px;background:#2a050acc;backdrop-filter:blur(2px)}
 .inner .brand{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--gold)}
 .inner .brand .lg{width:40px;height:40px}
-.inner h1{font-size:clamp(34px,10vw,56px);font-weight:900;margin:0 0 4px;line-height:1.15}
+.inner h1{font-size:clamp(34px,10vw,56px);font-weight:900;margin:14px 0 8px;line-height:1.15}
 .inner .when{font:800 20px "Playfair Display",serif;color:#f6e1b0}
 .inner .date{font-size:15px;color:#e9cfa0;margin-bottom:18px}
 .inner .to{font:400 40px "Great Vibes",cursive;color:var(--gold);min-height:50px;margin-bottom:14px}
+.inner .to:empty{display:none}
+.inner .date{margin-bottom:22px}
 .inner label{display:block;font-size:14px;color:#f0d9b4;margin-bottom:6px}
 .inner input{width:100%;min-height:48px;border-radius:12px;border:1px solid #e5c06b88;background:#fff;padding:0 14px;font:16px "Be Vietnam Pro",sans-serif;text-align:center;margin-bottom:14px}
 .inner .btn{min-width:190px}
@@ -135,7 +137,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <canvas id="heroFx" aria-hidden="true"></canvas>
     <div class="cap">
       <span class="lg lgtop" role="img" aria-label="Logo Mini Hippo"></span>
-      <div class="kick" style="color:#ffe7a8;font-size:14px">MINI HIPPO TRÂN TRỌNG KÍNH MỜI THAM GIA</div>
+      <div class="kick" style="color:#ffe7a8;font-size:14px">MINI HIPPO TRÂN TRỌNG THÂN MỜI THAM GIA</div>
       <h1 class="gold">Tất Niên 2026</h1>
       <div class="sl">Một năm cùng làm, một tối cùng vui</div>
     </div>
@@ -161,9 +163,9 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <div class="kick">THÂN MỜI</div>
     <div class="to" id="toLine">bạn</div>
     <div class="inv">
-    <p>Khép lại một năm 2026 nhiều nỗ lực và đáng tự hào, Mini Hippo trân trọng kính mời các thành viên <b>Phòng Kinh doanh</b> và <b>Phòng Chuyên môn</b> cùng hội ngộ trong đêm Tất Niên.</p>
-    <p>Buổi tất niên để mình cùng ngồi lại bên nhau: nhìn lại hành trình một năm, đón định hướng 2027, tôn vinh những gương mặt tỏa sáng, rồi cùng nâng ly, văn nghệ và vui hết mình.</p>
-    <p>Sự có mặt của bạn sẽ làm trọn vẹn niềm vui của cả nhà Mini Hippo.</p>
+    <p>Khép lại năm 2026, Mini Hippo trân trọng thân mời các thành viên <b>Phòng Kinh doanh</b> và <b>Phòng Chuyên môn</b> cùng hội ngộ trong đêm Tất Niên.</p>
+    <p>Buổi tất niên để mình cùng ngồi lại bên nhau: nhìn lại hành trình năm qua, đón định hướng 2027, vinh danh các cá nhân, tập thể, rồi cùng nâng ly, văn nghệ và lưu giữ khoảnh khắc.</p>
+    <p>Sự có mặt của bạn sẽ làm trọn vẹn niềm vui của Mini Hippo.</p>
     </div>
     <div class="orn">✦</div>
     <div class="cdl">Cùng đếm ngược</div>
@@ -194,7 +196,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <h2 class="gold" style="text-align:center">Thông tin chương trình</h2>
     <div class="card venue">
       <div id="venuePic"></div>
-      <div class="it"><div class="k">THỜI GIAN</div><div class="v" id="timeTxt">17:30 check in</div><small>Thứ Bảy, 09/01/2027</small></div>
+      <div class="it"><div class="k">THỜI GIAN CHECK IN</div><div class="v" id="timeTxt">17:30</div><small>Thứ Bảy, 09/01/2027</small></div>
       <div class="it"><div class="k">ĐỊA ĐIỂM</div><div class="v" id="venueName">Venus Luxury</div><small id="venueAddr"></small></div>
       <div class="it"><div class="k">DRESS CODE</div><div class="sw"><i style="--c:#141414">Đen</i><i style="--c:#ffffff">Trắng</i><i style="--c:#e6d3b3">Be</i><i style="--c:#2c4fc4">Xanh dương</i></div></div>
       <label class="lbl" for="origin">Bạn xuất phát từ đâu? (để trống = vị trí hiện tại)</label>
@@ -246,6 +248,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .field{display:block;margin-bottom:14px}
 .field>span,.lab{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#f6e1b0}
 .field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid transparent;border-radius:12px;background:#fffaf0;color:#2b1a12;padding:10px 14px;font:16px "Be Vietnam Pro",sans-serif}
+.field select:disabled{opacity:.65}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .opt{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px;border-radius:12px;border:1.5px solid #e5c06b88;cursor:pointer;font-weight:600;font-size:15px}
 .opt input{position:absolute;opacity:0}
@@ -270,9 +273,10 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     </div>
     <label class="field"><span>Phòng ban *</span>
       <select id="fDept"><option value="">Chọn phòng ban</option><option>Phòng Kinh doanh</option><option>Phòng Chuyên môn</option><option>Khác</option></select></label>
-    <label class="field"><span>Team / bộ phận</span><input id="fTeam" maxlength="60" placeholder="Ví dụ: Team Tân Phú"></label>
+    <label class="field"><span>Team / bộ phận *</span><select id="fTeamSel" disabled><option value="">Chọn phòng ban trước</option></select>
+      <input id="fTeam" maxlength="60" placeholder="Nhập team / bộ phận của bạn" hidden style="margin-top:8px"></label>
     <label class="field"><span>Số điện thoại *</span><input id="fPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="09xx xxx xxx"></label>
-    <label class="field"><span>Ghi chú cho BTC</span><input id="fNote" maxlength="200" placeholder="Đến muộn, cần gửi xe…"></label>
+    <label class="field"><span>Ghi chú cho BTC</span><input id="fNote" maxlength="200" placeholder="Ví dụ: Đến muộn 10'"></label>
     <label class="field"><span>Lời chúc (sẽ hiện ở mục Lời chúc từ mọi người)</span><textarea id="fWish" rows="3" maxlength="300" placeholder="Gửi một lời chúc đến cả nhà Mini Hippo"></textarea></label>
     <div class="err" id="err" role="alert"></div>
     <button class="btn" id="sendBtn" type="submit">Gửi xác nhận</button>
@@ -364,7 +368,7 @@ if (isUrl(CONFIG.heroPhoto)) { const im = new Image(); im.alt = 'Ảnh tập th�
 if (isUrl(CONFIG.venuePhoto)) $('venuePic').innerHTML = `<img alt="Nhà hàng ${esc(CONFIG.venue)}" src="${esc(CONFIG.venuePhoto)}">`;
 
 /* thông tin */
-$('timeTxt').textContent = CONFIG.start.slice(11,16) + ' check in' + (CONFIG.openingTime ? ' · ' + CONFIG.openingTime + ' khai mạc' : '');
+$('timeTxt').textContent = CONFIG.start.slice(11,16) + (CONFIG.openingTime ? ' · ' + CONFIG.openingTime + ' khai mạc' : '');
 $('venueName').textContent = CONFIG.venue; $('venueAddr').textContent = CONFIG.address;
 if (isUrl(CONFIG.contactFb)) { $('fbBtn').href = CONFIG.contactFb; $('fbBtn').hidden = false; }
 if (CONFIG.contactPhone) $('contactPhone').innerHTML = `· <a style="color:var(--red)" href="tel:${esc(CONFIG.contactPhone.replace(/\s/g,''))}">${esc(CONFIG.contactPhone)}</a>`;
@@ -478,9 +482,9 @@ else if (API) api({ action: 'stats' }).then(showStats).catch(() => {});
 $('rsvpForm').addEventListener('submit', e => {
   e.preventDefault();
   const att = document.querySelector('input[name=att]:checked');
-  const d = { name: cap($('fName').value), attend: att ? att.value : '', dept: $('fDept').value, team: $('fTeam').value.trim(),
+  const d = { name: cap($('fName').value), attend: att ? att.value : '', dept: $('fDept').value, team: $('fDept').value === 'Khác' ? $('fTeam').value.trim() : $('fTeamSel').value,
               phone: $('fPhone').value.replace(/[^\d+]/g,''), note: $('fNote').value.trim(), wish: $('fWish').value.trim() };
-  const miss = !d.name ? 'họ tên' : !d.attend ? 'bạn có đến không' : !d.dept ? 'phòng ban' : !/^\+?\d{9,12}$/.test(d.phone) ? 'số điện thoại hợp lệ' : '';
+  const miss = !d.name ? 'họ tên' : !d.attend ? 'bạn có đến không' : !d.dept ? 'phòng ban' : !d.team ? 'team / bộ phận' : !/^\+?\d{9,12}$/.test(d.phone) ? 'số điện thoại hợp lệ' : '';
   if (miss) { $('err').textContent = 'Bạn điền giúp ' + miss + ' nhé.'; return; }
   $('err').textContent = ''; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Đang gửi…';
   const ok = s => { $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi xác nhận';
@@ -496,6 +500,14 @@ $('rsvpForm').addEventListener('submit', e => {
   else if (API) api({ action: 'submit', data: d }).then(ok).catch(fail);
   else setTimeout(() => ok(null), 600);
 });
+const TEAMS = {
+  'Phòng Kinh doanh': ['Team Chị Nguyệt', 'Team Chị Xuân', 'Team Chị Mụi', 'Team Chị Duyên', 'Team Lễ tân - Marketing', 'Team Kế toán - HR'],
+  'Phòng Chuyên môn': ['Mảng Aptis (QL, GV)', 'Mảng HSK (QL, GV)', 'Mảng Tin học (QL, GV)', 'Mảng Toeic (QL, GV)', 'Mảng Vstep (QL, GV)']
+};
+const fillTeams = () => { const dep = $('fDept').value, list = TEAMS[dep], sel = $('fTeamSel');
+  sel.innerHTML = list ? '<option value="">Chọn team / bộ phận</option>' + list.map(t => `<option>${esc(t)}</option>`).join('') : `<option value="">${dep === 'Khác' ? 'Nhập ở ô bên dưới' : 'Chọn phòng ban trước'}</option>`;
+  sel.disabled = !list; sel.hidden = dep === 'Khác'; $('fTeam').hidden = dep !== 'Khác'; };
+$('fDept').addEventListener('change', fillTeams);
 ['fName','guestName'].forEach(id => $(id).addEventListener('blur', () => { $(id).value = cap($(id).value); }));
 $('editBtn').addEventListener('click', () => { $('done').hidden = true; $('rsvpForm').hidden = false; });
 }
