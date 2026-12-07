@@ -135,7 +135,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <canvas id="heroFx" aria-hidden="true"></canvas>
     <div class="cap">
       <span class="lg lgtop" role="img" aria-label="Logo Mini Hippo"></span>
-      <div class="kick" style="color:#ffe7a8;font-size:14px">MINI HIPPO TRÂN TRỌNG KÍNH MỜI</div>
+      <div class="kick" style="color:#ffe7a8;font-size:14px">MINI HIPPO TRÂN TRỌNG KÍNH MỜI THAM GIA</div>
       <h1 class="gold">Tất Niên 2026</h1>
       <div class="sl">Một năm cùng làm, một tối cùng vui</div>
     </div>
@@ -236,7 +236,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .prog .step{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold2)}
 </style>
 <section class="band">
-  <div class="rv"><div class="kick">CHƯƠNG TRÌNH</div><h2>Timeline chương trình</h2>
+  <div class="rv"><div class="kick"></div><h2>Timeline chương trình</h2>
   <ul class="prog" id="prog"></ul></div>
 </section>
 
@@ -448,7 +448,8 @@ if (!calm) requestAnimationFrame(loop);
 }
 
 /* tên khách */
-const setGuest = n => { n = (n || '').trim(); $('toLine').textContent = n || 'bạn'; $('coverTo').textContent = n ? 'Kính mời ' + n : '';
+const cap = n => String(n || '').trim().replace(/\s+/g, ' ').split(' ').map(w => w ? w.charAt(0).toLocaleUpperCase('vi') + w.slice(1) : w).join(' ');
+const setGuest = n => { n = cap(n); if ($('guestName').value) $('guestName').value = n; $('toLine').textContent = n || 'bạn'; $('coverTo').textContent = n ? 'Kính mời ' + n : '';
   if (n && !$('fName').value) $('fName').value = n; };
 const preset = n => { if (!n) return; $('guestName').value = n; setGuest(n); $('nameBox').hidden = true; };
 const saved = store.get('mh_guest'); if (saved) $('guestName').value = saved;
@@ -460,7 +461,7 @@ const bgm = $('bgm'), disc = $('disc');
 if (CONFIG.music) { bgm.src = CONFIG.music; disc.style.display = 'grid'; }
 const play = on => { if (!CONFIG.music) return; if (on) bgm.play().then(()=>disc.classList.add('on')).catch(()=>{}); else { bgm.pause(); disc.classList.remove('on'); } };
 disc.addEventListener('click', () => play(bgm.paused));
-$('openForm').addEventListener('submit', e => { e.preventDefault(); const n = $('guestName').value.trim(); store.set('mh_guest', n); setGuest(n);
+$('openForm').addEventListener('submit', e => { e.preventDefault(); const n = cap($('guestName').value); store.set('mh_guest', n); setGuest(n);
   $('stage').classList.add('open','gone'); play(true);
   if (!calm) { burst(W*.3, H*.35, 60); setTimeout(()=>burst(W*.7, H*.3, 60), 350); setTimeout(()=>burst(W*.5, H*.22, 80), 700); } });
 
@@ -477,7 +478,7 @@ else if (API) api({ action: 'stats' }).then(showStats).catch(() => {});
 $('rsvpForm').addEventListener('submit', e => {
   e.preventDefault();
   const att = document.querySelector('input[name=att]:checked');
-  const d = { name: $('fName').value.trim(), attend: att ? att.value : '', dept: $('fDept').value, team: $('fTeam').value.trim(),
+  const d = { name: cap($('fName').value), attend: att ? att.value : '', dept: $('fDept').value, team: $('fTeam').value.trim(),
               phone: $('fPhone').value.replace(/[^\d+]/g,''), note: $('fNote').value.trim(), wish: $('fWish').value.trim() };
   const miss = !d.name ? 'họ tên' : !d.attend ? 'bạn có đến không' : !d.dept ? 'phòng ban' : !/^\+?\d{9,12}$/.test(d.phone) ? 'số điện thoại hợp lệ' : '';
   if (miss) { $('err').textContent = 'Bạn điền giúp ' + miss + ' nhé.'; return; }
@@ -495,6 +496,7 @@ $('rsvpForm').addEventListener('submit', e => {
   else if (API) api({ action: 'submit', data: d }).then(ok).catch(fail);
   else setTimeout(() => ok(null), 600);
 });
+['fName','guestName'].forEach(id => $(id).addEventListener('blur', () => { $(id).value = cap($(id).value); }));
 $('editBtn').addEventListener('click', () => { $('done').hidden = true; $('rsvpForm').hidden = false; });
 }
 </script>
