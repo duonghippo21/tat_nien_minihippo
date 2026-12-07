@@ -65,7 +65,8 @@ function submitRsvp(d) {
   lock.waitLock(10000);
   try {
     const sh = sheet_();
-    const row = [new Date(), name, clean_(d.dept, 40), clean_(d.team, 60), phone, attend, clean_(d.note, 200), clean_(d.wish, 300)];
+    const row = [new Date(), name, clean_(d.dept, 40), clean_(d.team, 60), "'" + phone, attend,  // dấu ' giữ số 0 đầu SĐT
+                  clean_(d.note, 200), clean_(d.wish, 300)];
     // Cùng SĐT gửi lại = cập nhật dòng cũ, không tạo trùng
     const last = sh.getLastRow();
     let at = 0;
