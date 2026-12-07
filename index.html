@@ -146,6 +146,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 <style>
 .invite{text-align:center;background:#fbf4e6;color:#2b1a12}
 .invite p{color:#3a2618}
+.invite .inv p{text-align:justify;text-align-last:center;hyphens:auto}
 .invite .to{font:400 48px/1.15 "Great Vibes",cursive;color:var(--red);margin-bottom:8px}
 .orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold2);margin:18px 0}
 .orn::before,.orn::after{content:"";height:1px;width:70px;background:currentColor}
@@ -159,9 +160,11 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
   <div class="rv">
     <div class="kick">THÂN MỜI</div>
     <div class="to" id="toLine">bạn</div>
+    <div class="inv">
     <p>Khép lại một năm 2026 nhiều nỗ lực và đáng tự hào, Mini Hippo trân trọng kính mời các thành viên <b>Phòng Kinh doanh</b> và <b>Phòng Chuyên môn</b> cùng hội ngộ trong đêm Tất Niên.</p>
-    <p>Đó sẽ là một buổi tối để mình cùng ngồi lại bên nhau: xem lại hành trình một năm qua những thước phim đáng nhớ, lắng nghe định hướng cho chặng đường 2027, tôn vinh những cá nhân và tập thể đã tỏa sáng. Rồi cùng nâng ly, thưởng thức bữa tiệc ấm cúng, hòa mình vào những tiết mục văn nghệ và trò chơi gắn kết.</p>
+    <p>Buổi tất niên để mình cùng ngồi lại bên nhau: nhìn lại hành trình một năm, đón định hướng 2027, tôn vinh những gương mặt tỏa sáng, rồi cùng nâng ly, văn nghệ và vui hết mình.</p>
     <p>Sự có mặt của bạn sẽ làm trọn vẹn niềm vui của cả nhà Mini Hippo.</p>
+    </div>
     <div class="orn">✦</div>
     <div class="cdl">Cùng đếm ngược</div>
     <div class="cd" id="cd" aria-label="Đếm ngược đến buổi tiệc"></div>
@@ -178,9 +181,9 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .it .k{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 .it .v{font:700 20px "Playfair Display",serif}
 .it small{display:block;color:#f0d9b4;font-size:15px}
-.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.sw i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px}
-.sw i::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--c);border:1.5px solid var(--gold)}
+.sw{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.sw i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:15px;font-weight:600;white-space:nowrap}
+.sw i::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);border:1.5px solid var(--gold)}
 .ev .row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .ev input{background:#fff;width:100%;min-height:48px;border-radius:12px;border:0;padding:0 14px;font:16px "Be Vietnam Pro",sans-serif;margin-top:6px}
 .ev .lbl{font-size:14px;color:#f0d9b4;margin-top:16px;display:block}
@@ -193,7 +196,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
       <div id="venuePic"></div>
       <div class="it"><div class="k">THỜI GIAN</div><div class="v" id="timeTxt">17:30 đón khách</div><small>Thứ Bảy, 09/01/2027</small></div>
       <div class="it"><div class="k">ĐỊA ĐIỂM</div><div class="v" id="venueName">Venus Luxury</div><small id="venueAddr"></small></div>
-      <div class="it"><div class="k">DRESS CODE</div><div class="sw" role="img" aria-label="Dress code: Đen, Trắng, Be, Xanh dương"><i style="--c:#141414" title="Đen"></i><i style="--c:#ffffff" title="Trắng"></i><i style="--c:#e6d3b3" title="Be"></i><i style="--c:#2c4fc4" title="Xanh dương"></i></div></div>
+      <div class="it"><div class="k">DRESS CODE</div><div class="sw"><i style="--c:#141414">Đen</i><i style="--c:#ffffff">Trắng</i><i style="--c:#e6d3b3">Be</i><i style="--c:#2c4fc4">Xanh dương</i></div></div>
       <label class="lbl" for="origin">Bạn xuất phát từ đâu? (để trống = vị trí hiện tại)</label>
       <input id="origin" placeholder="Ví dụ: Mini Hippo Tân Phú">
       <div class="row2"><a class="btn" id="dirBtn" target="_blank" rel="noopener">Chỉ đường</a><a class="btn line" id="mapBtn" target="_blank" rel="noopener">Xem bản đồ</a><a class="btn line" id="calBtn" target="_blank" rel="noopener">Lưu vào lịch</a></div>
@@ -310,7 +313,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
   <p>Cảm ơn bạn đã là một phần của năm 2026. Hẹn gặp nhau ở buổi tiệc!</p>
   <nav><a href="#top">↑ Lên đầu thiệp</a><a href="#info">Thông tin sự kiện</a><a href="#rsvp">Xác nhận tham dự</a></nav>
   <div class="ct">Cần hỗ trợ, liên hệ Ban tổ chức <span id="contactPhone"></span>
-    <div style="margin-top:14px"><a class="btn" id="fbBtn" target="_blank" rel="noopener" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"/></svg>Nhắn tin cho Ban tổ chức</a></div></div>
+    <div style="margin-top:14px"><a class="btn" id="fbBtn" target="_blank" rel="noopener" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3z"/></svg>Nhắn tin cho Thảo Nhi</a></div></div>
 </footer>
 </main>
 
@@ -332,17 +335,12 @@ const CONFIG = {
   apiUrl: '',                      // link Apps Script /exec — dùng khi thiệp chạy trên Vercel
   gallery: [],                     // danh sách link ảnh: ['https://…','https://…']
   program: [                       // [giờ, tiêu đề, mô tả]
-    ['17:30', 'Đón khách & check-in', 'Gặp gỡ đồng đội, chụp ảnh cá nhân và cùng team.'],
-    ['18:10', 'Khai mạc', 'Chào mừng toàn thể nhân sự, mở màn đêm Tất Niên.'],
-    ['18:15', 'Giới thiệu Ban Giám đốc', 'Ban Giám đốc, ban quản lý hai phòng và đội ngũ Kế toán – Nhân sự.'],
-    ['18:25', 'Video nhìn lại Mini Hippo 2026', 'Những hình ảnh, thành tựu và khoảnh khắc đáng nhớ của hai phòng.'],
-    ['18:35', 'Định hướng 2027', 'Đại diện Ban Giám đốc phát biểu và chia sẻ chặng đường mới.'],
-    ['18:45', 'Vinh danh cuối năm', 'Tôn vinh tập thể, nhân viên và quản lý xuất sắc của năm.'],
-    ['19:25', 'Khai tiệc & giao lưu', 'Cùng nâng ly, thưởng thức bữa tiệc và chụp ảnh toàn công ty.'],
-    ['20:10', 'Đêm văn nghệ', 'Những tiết mục do chính các team dàn dựng.'],
-    ['20:55', 'Minigame tập thể', 'Trò chơi gắn kết, cười thật nhiều cùng nhau.'],
-    ['21:25', 'Trao giải văn nghệ', 'Gọi tên những tiết mục ấn tượng nhất đêm diễn.'],
-    ['21:35', 'Bế mạc & chụp ảnh tập thể', 'Khép lại đêm Tất Niên bằng tấm ảnh chung của cả nhà.']
+    ['17:30', 'Check-in', 'Đón khách, chụp ảnh cá nhân và cùng team.'],
+    ['18:35', 'Định hướng 2027', 'Ban Giám đốc chia sẻ chặng đường mới.'],
+    ['18:45', 'Vinh danh', 'Tôn vinh tập thể, nhân viên và quản lý xuất sắc.'],
+    ['19:25', 'Khai tiệc', 'Cùng nâng ly, thưởng thức bữa tiệc và giao lưu.'],
+    ['20:10', 'Văn nghệ', 'Tiết mục từ các team, minigame và trao giải.'],
+    ['21:35', 'Bế mạc', 'Chụp ảnh tập thể, khép lại đêm Tất Niên.']
   ]
 };
 /* ================================ */
