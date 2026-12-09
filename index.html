@@ -299,7 +299,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <svg><use href="#hippo"/></svg>
     <h2 class="gold" id="doneTitle">Hẹn gặp bạn!</h2>
     <p id="doneTxt"></p>
-    <div class="row2" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><a class="btn" id="calBtn2" target="_blank" rel="noopener">Lưu vào lịch</a><button class="btn line" type="button" id="editBtn">Sửa thông tin</button></div>
+    <div class="row2" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><a class="btn" id="calBtn2" target="_blank" rel="noopener">Lưu vào lịch</a></div>
   </div>
   </div>
 </section>
@@ -502,7 +502,7 @@ $('rsvpForm').addEventListener('submit', e => {
     const yes = d.attend === 'Tham dự';
     $('rsvpForm').hidden = true; $('done').hidden = false;
     $('doneTitle').textContent = yes ? `Hẹn gặp ${d.name}!` : `Cảm ơn ${d.name}`;
-    $('doneTxt').textContent = yes ? 'BTC đã nhận xác nhận. Tối 09/01 nhớ diện đúng dress code nhé!' : 'Tiếc vì bạn không đến được. Nếu đổi ý, bấm "Sửa thông tin" để cập nhật.';
+    $('doneTxt').textContent = yes ? 'BTC đã nhận xác nhận. Tối 09/01 nhớ diện đúng dress code nhé!' : 'Tiếc vì bạn không đến được. Nếu đổi ý, bạn nhắn Ban tổ chức nhé.';
     $('calBtn2').style.display = yes ? '' : 'none';
     if (yes && !calm) { const r = $('done').getBoundingClientRect(); burst(W/2, Math.max(80, r.top + 40), 90); } };
   const fail = err => { $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi xác nhận'; $('err').textContent = 'Chưa gửi được: ' + ((err && err.message) || 'lỗi kết nối') + '. Bạn thử lại nhé.'; };
@@ -532,7 +532,6 @@ const fillTeams = () => { const dep = $('fDept').value, list = TEAMS[dep], sel =
   sel.disabled = !list; sel.hidden = dep === 'Khác'; $('fTeam').hidden = dep !== 'Khác'; };
 $('fDept').addEventListener('change', fillTeams);
 ['fName','guestName'].forEach(id => $(id).addEventListener('blur', () => { $(id).value = cap($(id).value); }));
-$('editBtn').addEventListener('click', () => { $('done').hidden = true; $('rsvpForm').hidden = false; });
 }
 </script>
 </body>
