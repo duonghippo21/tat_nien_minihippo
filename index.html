@@ -192,6 +192,8 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .it:last-of-type{border:0}
 .it .k{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
 .it .v{font:700 20px "Playfair Display",serif}
+.it .safe{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#00000033;border-left:3px solid var(--gold);font-size:14px;line-height:1.5;color:#f6e1b0}
+.it .safe b{color:var(--gold)}
 .it small{display:block;color:#f0d9b4;font-size:15px}
 .sw{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 18px;margin-top:8px}
 @media(max-width:480px){.sw{grid-template-columns:repeat(2,auto)}}
@@ -208,7 +210,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <div class="card venue">
       <div id="venuePic"></div>
       <div class="it"><div class="k">THỜI GIAN CHECK IN</div><div class="v" id="timeTxt">17:30</div><small>Thứ Bảy, 09/01/2027</small></div>
-      <div class="it"><div class="k">ĐỊA ĐIỂM</div><div class="v" id="venueName">Venus Luxury</div><small id="venueAddr"></small></div>
+      <div class="it"><div class="k">ĐỊA ĐIỂM</div><div class="v" id="venueName">Venus Luxury</div><small id="venueAddr"></small><p class="safe"><b>Lưu ý:</b> Buổi tiệc có sử dụng đồ uống có cồn, khuyến khích Anh/Chị di chuyển bằng xe công nghệ để đảm bảo an toàn.</p></div>
       <div class="it"><div class="k">DRESS CODE</div><div class="sw"><i style="--c:#141414">Đen</i><i style="--c:#ffffff">Trắng</i><i style="--c:#e6d3b3">Be</i><i style="--c:#2c4fc4">Xanh dương</i></div></div>
       <label class="lbl" for="origin">Bạn xuất phát từ đâu? (để trống = vị trí hiện tại)</label>
       <input id="origin" placeholder="Ví dụ: Mini Hippo Tân Phú">
