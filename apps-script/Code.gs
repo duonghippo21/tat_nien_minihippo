@@ -74,9 +74,6 @@ function savePhotos_(name, phone, photos) {
   let folder = find(folderName) || find(alt);
   if (!folder) folder = root.createFolder(root.getFoldersByName(folderName).hasNext() ? alt : folderName);
   folder.setDescription(phone);
-  // Gửi lại kèm ảnh mới: chuyển ảnh cũ vào thùng rác để thư mục chỉ giữ bộ ảnh mới nhất
-  const old = folder.getFiles();
-  while (old.hasNext()) old.next().setTrashed(true);
   photos.forEach((p, i) => {
     const bytes = Utilities.base64Decode(String(p && p.data || ''));
     if (!bytes.length || bytes.length > 8 * 1024 * 1024) throw new Error('Ảnh ' + (i + 1) + ' quá lớn hoặc bị lỗi');
@@ -100,25 +97,20 @@ function submitRsvp(d) {
   if (!name) throw new Error('Thiếu họ tên');
   if (!/^\+?\d{9,12}$/.test(phone)) throw new Error('Số điện thoại chưa đúng');
 
-  const links = savePhotos_(name, phone, d.photos); // lưu ảnh trước, ngoài khóa
-
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const sh = sheet_();
+    // Mỗi SĐT chỉ xác nhận 1 lần, không cho gửi lại để sửa
+    const last = sh.getLastRow();
+    if (last > 1) {
+      const phones = sh.getRange(2, 5, last - 1, 1).getDisplayValues().map(r => String(r[0]).replace(/^'/, ''));
+      if (phones.indexOf(phone) > -1) throw new Error('Số điện thoại này đã xác nhận rồi. Nếu cần thay đổi, bạn nhắn Ban tổ chức nhé');
+    }
+    const links = savePhotos_(name, phone, d.photos);
     const row = [new Date(), name, clean_(d.dept, 40), clean_(d.team, 60), "'" + phone, attend,  // dấu ' giữ số 0 đầu SĐT
                   clean_(d.note, 200), clean_(d.wish, 300), links];
-    // Cùng SĐT gửi lại = cập nhật dòng cũ, không tạo trùng
-    const last = sh.getLastRow();
-    let at = 0;
-    if (last > 1) {
-      const phones = sh.getRange(2, 5, last - 1, 1).getDisplayValues();
-      const i = phones.findIndex(r => r[0] === phone);
-      if (i > -1) at = i + 2;
-    }
-    if (at && !links) row[8] = sh.getRange(at, 9).getValue(); // gửi lại không kèm ảnh thì giữ ảnh cũ
-    if (at) sh.getRange(at, 1, 1, row.length).setValues([row]);
-    else sh.appendRow(row);
+    sh.appendRow(row);
   } finally {
     lock.releaseLock();
   }

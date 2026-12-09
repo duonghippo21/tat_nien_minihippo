@@ -505,7 +505,7 @@ $('rsvpForm').addEventListener('submit', e => {
     $('doneTxt').textContent = yes ? 'BTC đã nhận xác nhận. Tối 09/01 nhớ diện đúng dress code nhé!' : 'Tiếc vì bạn không đến được. Nếu đổi ý, bạn nhắn Ban tổ chức nhé.';
     $('calBtn2').style.display = yes ? '' : 'none';
     if (yes && !calm) { const r = $('done').getBoundingClientRect(); burst(W/2, Math.max(80, r.top + 40), 90); } };
-  const fail = err => { $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi xác nhận'; $('err').textContent = 'Chưa gửi được: ' + ((err && err.message) || 'lỗi kết nối') + '. Bạn thử lại nhé.'; };
+  const fail = err => { $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi xác nhận'; const m = (err && err.message) || 'lỗi kết nối'; $('err').textContent = /đã xác nhận rồi/.test(m) ? m + '.' : 'Chưa gửi được: ' + m + '. Bạn thử lại nhé.'; };
   if (GAS) google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitRsvp(d);
   else if (API) api({ action: 'submit', data: d }).then(ok).catch(fail);
   else setTimeout(() => ok(null), 600);
