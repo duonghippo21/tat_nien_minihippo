@@ -6,7 +6,8 @@
 // Sheet nhận xác nhận. Để trống ('') nếu script được tạo từ chính sheet đó (Tiện ích mở rộng > Apps Script).
 const SHEET_ID = '1TjdT7rDwIetYuSXgmydyPMFQ3i-CpGNd4jLJSKPTVPE'; // RSVP Tất niên 2026 - Mini Hippo
 const TAB_NAME = 'RSVP TẤT NIÊN';
-const HEADERS = ['Thời gian', 'Họ tên', 'Phòng ban', 'Team / Bộ phận', 'Số điện thoại', 'Tham dự', 'Ghi chú', 'Lời chúc'];
+const HEADERS = ['Thời gian', 'Họ tên', 'Phòng ban', 'Team / Bộ phận', 'Số điện thoại', 'Tham dự', 'Ghi chú', 'Lời chúc', 'Ảnh chân dung'];
+const PHOTO_FOLDER = 'Ảnh chân dung - Tất niên 2026'; // thư mục trong Google Drive của người triển khai script
 
 // API cho thiệp chạy trên Vercel: POST {action:'submit', data:{...}} hoặc {action:'stats'}
 function doPost(e) {
@@ -43,7 +44,29 @@ function sheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#1e3a9e').setFontColor('#ffffff');
     sh.getRange('E:E').setNumberFormat('@'); // giữ số 0 đầu SĐT
   }
+  // Sheet cũ chưa có cột Ảnh chân dung thì thêm vào
+  if (sh.getMaxColumns() < HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADERS.length - sh.getMaxColumns());
+  const head = sh.getRange(1, 1, 1, HEADERS.length);
+  if (head.getValues()[0].join('|') !== HEADERS.join('|')) {
+    head.setValues([HEADERS]).setFontWeight('bold').setBackground('#7d0f1c').setFontColor('#ffffff');
+    sh.setColumnWidth(HEADERS.length, 320);
+  }
   return sh;
+}
+
+// Lưu ảnh (base64 JPEG) vào Drive, trả về các link, mỗi link một dòng
+function savePhotos_(name, phone, photos) {
+  if (!Array.isArray(photos) || !photos.length) return '';
+  if (photos.length > 5) throw new Error('Tối đa 5 ảnh');
+  const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
+  const base = (name + ' - ' + phone).replace(/[\\/:*?"<>|]/g, '');
+  return photos.map((p, i) => {
+    const bytes = Utilities.base64Decode(String(p && p.data || ''));
+    if (!bytes.length || bytes.length > 8 * 1024 * 1024) throw new Error('Ảnh ' + (i + 1) + ' quá lớn hoặc bị lỗi');
+    const file = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', base + ' - ' + (i + 1) + '.jpg'));
+    return file.getUrl();
+  }).join('\n');
 }
 
 // Chặn chuỗi bị Sheets hiểu thành công thức
@@ -61,12 +84,14 @@ function submitRsvp(d) {
   if (!name) throw new Error('Thiếu họ tên');
   if (!/^\+?\d{9,12}$/.test(phone)) throw new Error('Số điện thoại chưa đúng');
 
+  const links = savePhotos_(name, phone, d.photos); // lưu ảnh trước, ngoài khóa
+
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(20000);
   try {
     const sh = sheet_();
     const row = [new Date(), name, clean_(d.dept, 40), clean_(d.team, 60), "'" + phone, attend,  // dấu ' giữ số 0 đầu SĐT
-                  clean_(d.note, 200), clean_(d.wish, 300)];
+                  clean_(d.note, 200), clean_(d.wish, 300), links];
     // Cùng SĐT gửi lại = cập nhật dòng cũ, không tạo trùng
     const last = sh.getLastRow();
     let at = 0;
@@ -75,6 +100,7 @@ function submitRsvp(d) {
       const i = phones.findIndex(r => r[0] === phone);
       if (i > -1) at = i + 2;
     }
+    if (at && !links) row[8] = sh.getRange(at, 9).getValue(); // gửi lại không kèm ảnh thì giữ ảnh cũ
     if (at) sh.getRange(at, 1, 1, row.length).setValues([row]);
     else sh.appendRow(row);
   } finally {

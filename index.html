@@ -83,7 +83,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
   <form class="inner" id="openForm">
     <div class="brand"><span class="lg"></span>MINI HIPPO</div>
     <h1 class="gold">TẤT NIÊN 2026</h1>
-    <div class="when">17 giờ 30</div>
+    <div class="when">17 giờ 00</div>
     <div class="date">Thứ Bảy, ngày 09-01-2027</div>
     <div class="to" id="coverTo"></div>
     <div id="nameBox"><label for="guestName">Nhập tên của bạn để mở thiệp</label>
@@ -206,24 +206,6 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
   </div>
 </section>
 
-<!-- 5. LƯU GIỮ KHOẢNH KHẮC -->
-<style>
-.gal{background:#f3e6cc;color:var(--ink);padding:56px 0;overflow:hidden}
-.gal .hd{padding:0 22px 22px;text-align:center}
-.mq{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite;margin-bottom:12px}
-.mq.rev{animation-direction:reverse;animation-duration:48s}
-@keyframes mq{to{transform:translateX(-50%)}}
-.pol{width:150px;flex:none;background:#fffaf0;padding:8px 8px 26px;border-radius:4px;transform:rotate(var(--r));box-shadow:0 6px 18px #0007;position:relative}
-.pol .im{aspect-ratio:1;background:linear-gradient(135deg,#8f1424,#4a0711);display:grid;place-items:center;overflow:hidden}
-.pol .im img{width:100%;height:100%;object-fit:cover}
-.pol .im svg{width:60%;height:60%}
-.pol span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 19px "Great Vibes",cursive;color:#5a2a1a}
-</style>
-<section class="gal">
-  <div class="hd rv"><div class="kick"></div><h2 style="color:var(--red)">Khoảnh khắc 2026</h2></div>
-  <div class="mq" id="mq1"></div><div class="mq rev" id="mq2"></div>
-</section>
-
 <!-- 6. TỐI HÔM ĐÓ CÓ GÌ -->
 <style>
 .prog{list-style:none;margin:26px 0 0;padding:0;position:relative}
@@ -249,6 +231,16 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .field>span,.lab{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#f6e1b0}
 .field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid transparent;border-radius:12px;background:#fffaf0;color:#2b1a12;padding:10px 14px;font:16px "Be Vietnam Pro",sans-serif}
 .field select:disabled{opacity:.65}
+.ph-note{background:#00000026;border:1px solid #e5c06b55;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;color:#f6ead6;margin-bottom:10px}
+.ph-note p{margin:0 0 6px}.ph-note ul{margin:0 0 8px;padding-left:20px}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+.ph-grid:empty{display:none}
+.ph{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:2px solid var(--gold)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.ph-add{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px dashed var(--gold);border-radius:12px;color:#f6e1b0;font-weight:600;cursor:pointer}
+.ph-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph-add.full{opacity:.5;pointer-events:none}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .opt{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px;border-radius:12px;border:1.5px solid #e5c06b88;cursor:pointer;font-weight:600;font-size:15px}
 .opt input{position:absolute;opacity:0}
@@ -276,6 +268,17 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <label class="field"><span>Team / bộ phận *</span><select id="fTeamSel" disabled><option value="">Chọn phòng ban trước</option></select>
       <input id="fTeam" maxlength="60" placeholder="Nhập team / bộ phận của bạn" hidden style="margin-top:8px"></label>
     <label class="field"><span>Số điện thoại *</span><input id="fPhone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="09xx xxx xxx"></label>
+    <div class="field ph-field">
+      <span>Tải lên ảnh chân dung cá nhân của bạn *</span>
+      <div class="ph-note">
+        <p>Hình ảnh được Ban tổ chức sử dụng trong chương trình (nếu cần).</p>
+        <p><b>Yêu cầu hình ảnh:</b></p>
+        <ul><li>Ảnh rõ mặt, đủ sáng, không bị mờ.</li><li>Trang phục lịch sự.</li><li>Ưu tiên ảnh chân dung chụp riêng, nhìn trực diện.</li></ul>
+        <p><b>Lưu ý:</b> Nếu phân vân chưa biết ảnh nào phù hợp, bạn có thể tải tối thiểu 02 ảnh, tối đa 05 ảnh để BTC lựa chọn.</p>
+      </div>
+      <div class="ph-grid" id="phGrid"></div>
+      <label class="ph-add" id="phAdd"><input type="file" id="fPhotos" accept="image/*" multiple>＋ Chọn ảnh (<span id="phCount">0</span>/5)</label>
+    </div>
     <label class="field"><span>Ghi chú cho BTC</span><input id="fNote" maxlength="200" placeholder="Ví dụ: Đến muộn 10'"></label>
     <label class="field"><span>Lời chúc (sẽ hiện ở mục Lời chúc từ mọi người)</span><textarea id="fWish" rows="3" maxlength="300" placeholder="Gửi một lời chúc đến cả nhà Mini Hippo"></textarea></label>
     <div class="err" id="err" role="alert"></div>
@@ -325,8 +328,8 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 {
 /* ===== CẤU HÌNH: sửa ở đây ===== */
 const CONFIG = {
-  start: '2027-01-09T17:30:00+07:00',
-  end:   '2027-01-09T21:45:00+07:00',
+  start: '2027-01-09T17:00:00+07:00',
+  end:   '2027-01-09T21:30:00+07:00',
   openingTime: '',                 // ví dụ '18:00' nếu có giờ khai mạc riêng
   venue: 'Venus Luxury',
   address: '117 Lê Trọng Tấn, Tân Sơn Nhì, TP. Hồ Chí Minh',
@@ -337,15 +340,15 @@ const CONFIG = {
   contactPhone: '',
   contactFb: 'https://www.facebook.com/ThaoNhiMiniHippo',
   apiUrl: 'https://script.google.com/macros/s/AKfycbxRA9BZTose_SaUcPTxUVUXKLEsdFTExA9pU5-vFC_lWmp_Iv0IxMhZ-ehXIMNh46ebow/exec',                      // link Apps Script /exec — dùng khi thiệp chạy trên Vercel
-  gallery: [],                     // danh sách link ảnh: ['https://…','https://…']
   program: [                       // [giờ, tiêu đề, mô tả]
-    ['17:30', 'Check-in', 'Đón khách, chụp ảnh cá nhân và cùng team.'],
+    ['17:00', 'Đón khách', 'Check-in, chụp ảnh cá nhân và cùng team.'],
     ['18:00', 'Bắt đầu chương trình', 'Ổn định chỗ ngồi, khai mạc chương trình.'],
-    ['18:35', 'Định hướng 2027', 'Ban Giám đốc chia sẻ chặng đường mới.'],
-    ['18:45', 'Vinh danh', 'Tôn vinh tập thể, nhân viên và quản lý xuất sắc.'],
+    ['18:25', 'Định hướng', 'Ban Giám đốc chia sẻ định hướng năm 2027.'],
+    ['18:35', 'Vinh danh', 'Tôn vinh tập thể, nhân viên và quản lý xuất sắc.'],
     ['19:25', 'Khai tiệc', 'Cùng nâng ly, thưởng thức bữa tiệc và giao lưu.'],
-    ['20:10', 'Văn nghệ', 'Tiết mục từ các team, minigame và trao giải.'],
-    ['21:35', 'Bế mạc', 'Chụp ảnh tập thể, khép lại đêm Tất Niên.']
+    ['19:30', 'Văn nghệ', 'Những tiết mục đặc sắc từ các team.'],
+    ['20:15', 'Mini game', 'Trò chơi gắn kết, cười thật nhiều cùng nhau.'],
+    ['21:15', 'Bế mạc', 'Chụp ảnh tập thể, khép lại đêm Tất Niên.']
   ]
 };
 /* ================================ */
@@ -388,12 +391,6 @@ const tick = () => { const s = Math.max(0, (st - new Date())/1000);
 tick(); setInterval(tick, 1000);
 
 /* nhìn lại, khoảnh khắc, chương trình */
-const pics = CONFIG.gallery.filter(isUrl);
-const caps = ['Check-in', 'Đi trường', 'Họp team', 'Lớp học', 'Sự kiện', 'Cả nhà', 'Ăn mừng', 'Hậu trường'];
-const pol = (i) => { const u = pics.length ? pics[i % pics.length] : ''; const r = ((i*37)%7-3) + 'deg';
-  return `<div class="pol" style="--r:${r}"><div class="im">${u?`<img alt="" src="${esc(u)}" loading="lazy">`:'<svg><use href="#hippo"/></svg>'}</div><span>${u?'':caps[i%caps.length]}</span></div>`; };
-const row = off => { const one = Array.from({length:6},(_,i)=>pol(i+off)).join(''); return one + one; };
-$('mq1').innerHTML = row(0); $('mq2').innerHTML = row(3);
 $('prog').innerHTML = CONFIG.program.map(([t,h,d],i)=>`<li><b class="t">${esc(t || '…')}</b><i class="dot"></i><div class="bd"><strong>${esc(h)}</strong><span>${esc(d)}</span></div></li>`).join('');
 
 /* hiện dần khi cuộn */
@@ -485,9 +482,10 @@ $('rsvpForm').addEventListener('submit', e => {
   const att = document.querySelector('input[name=att]:checked');
   const d = { name: cap($('fName').value), attend: att ? att.value : '', dept: $('fDept').value, team: $('fDept').value === 'Khác' ? $('fTeam').value.trim() : $('fTeamSel').value,
               phone: $('fPhone').value.replace(/[^\d+]/g,''), note: $('fNote').value.trim(), wish: $('fWish').value.trim() };
-  const miss = !d.name ? 'họ tên' : !d.attend ? 'bạn có đến không' : !d.dept ? 'phòng ban' : !d.team ? 'team / bộ phận' : !/^\+?\d{9,12}$/.test(d.phone) ? 'số điện thoại hợp lệ' : '';
-  if (miss) { $('err').textContent = 'Bạn điền giúp ' + miss + ' nhé.'; return; }
-  $('err').textContent = ''; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Đang gửi…';
+  const miss = !d.name ? 'họ tên' : !d.attend ? 'bạn có đến không' : !d.dept ? 'phòng ban' : !d.team ? 'team / bộ phận' : !/^\+?\d{9,12}$/.test(d.phone) ? 'số điện thoại hợp lệ' : (d.attend === 'Tham dự' && !photos.length) ? 'ít nhất 1 ảnh chân dung' : '';
+  d.photos = photos.map((p, i) => ({ name: (i + 1) + '.jpg', data: p.data }));
+  if (miss) { $('err').textContent = (miss.includes('ảnh') ? 'Bạn tải lên giúp ' : 'Bạn điền giúp ') + miss + ' nhé.'; return; }
+  $('err').textContent = ''; $('sendBtn').disabled = true; $('sendBtn').textContent = photos.length ? 'Đang tải ảnh lên…' : 'Đang gửi…';
   const ok = s => { $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi xác nhận';
     if (s) showStats(s); else if (d.wish) { wishes = [{name:d.name, wish:d.wish}].concat(wishes.filter(w => w.name !== d.name)); drawWishes(); }
     const yes = d.attend === 'Tham dự';
@@ -501,6 +499,19 @@ $('rsvpForm').addEventListener('submit', e => {
   else if (API) api({ action: 'submit', data: d }).then(ok).catch(fail);
   else setTimeout(() => ok(null), 600);
 });
+let photos = [];   // [{name, data(base64 jpeg), url(objectURL)}]
+const shrink = file => new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const max = 1600, k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const data = c.toDataURL('image/jpeg', .85); URL.revokeObjectURL(u); res({ name: file.name, data: data.split(',')[1], url: data }); };
+  im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Không đọc được ảnh ' + file.name)); }; im.src = u; });
+const drawPhotos = () => { $('phGrid').innerHTML = photos.map((p, i) => `<div class="ph"><img alt="Ảnh ${i+1}" src="${p.url}"><button type="button" data-i="${i}" aria-label="Xóa ảnh ${i+1}">×</button></div>`).join('');
+  $('phCount').textContent = photos.length; $('phAdd').classList.toggle('full', photos.length >= 5); };
+$('phGrid').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; photos.splice(+b.dataset.i, 1); drawPhotos(); });
+$('fPhotos').addEventListener('change', async e => { const files = [...e.target.files].filter(f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)); e.target.value = '';
+  const room = 5 - photos.length; if (files.length > room) $('err').textContent = 'Tối đa 5 ảnh, mình chỉ lấy ' + room + ' ảnh đầu.';
+  for (const f of files.slice(0, room)) { try { photos.push(await shrink(f)); } catch (x) { $('err').textContent = x.message + '. Bạn chọn ảnh JPG/PNG giúp BTC nhé.'; } }
+  drawPhotos(); });
 const TEAMS = {
   'Phòng Kinh doanh': ['Team Chị Nguyệt', 'Team Chị Xuân', 'Team Chị Mụi', 'Team Chị Duyên', 'Team Lễ tân - Marketing', 'Team Kế toán - HR'],
   'Phòng Chuyên môn': ['Mảng Aptis (QL, GV)', 'Mảng HSK (QL, GV)', 'Mảng Tin học (QL, GV)', 'Mảng Toeic (QL, GV)', 'Mảng Vstep (QL, GV)']
