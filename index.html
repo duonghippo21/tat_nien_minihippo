@@ -245,7 +245,8 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid transparent;border-radius:12px;background:#fffaf0;color:#2b1a12;padding:10px 14px;font:16px "Be Vietnam Pro",sans-serif}
 .field select:disabled{opacity:.65}
 .ph-note{background:#00000026;border:1px solid #e5c06b55;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;color:#f6ead6;margin-bottom:10px}
-.ph-note p{margin:0 0 6px}.ph-note ul{margin:0 0 8px;padding-left:20px}
+.ph-note p{margin:0 0 6px}
+.ph-note .ph-small{font-size:12px;opacity:.8;font-style:italic;margin:6px 0 0}.ph-note ul{margin:0 0 8px;padding-left:20px}
 .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
 .ph-grid:empty{display:none}
 .ph{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;border:2px solid var(--gold)}
@@ -288,6 +289,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
         <p><b>Yêu cầu hình ảnh:</b></p>
         <ul><li>Ảnh chụp tư thế đứng.</li><li>Ảnh rõ mặt, đủ sáng, không bị mờ.</li><li>Trang phục lịch sự.</li></ul>
         <p><b>Lưu ý:</b> Nếu phân vân chưa biết ảnh nào phù hợp, bạn có thể tải tối thiểu 02 ảnh, tối đa 05 ảnh để BTC lựa chọn.</p>
+        <p class="ph-small">Ảnh đầu tiên bạn chọn có thể được hiển thị trên thiệp mời.</p>
       </div>
       <div class="ph-grid" id="phGrid"></div>
       <label class="ph-add" id="phAdd"><input type="file" id="fPhotos" accept="image/*" multiple>＋ Chọn ảnh (<span id="phCount">0</span>/5)</label>
@@ -304,6 +306,28 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
     <div class="row2" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><a class="btn" id="calBtn2" target="_blank" rel="noopener">Lưu vào lịch</a></div>
   </div>
   </div>
+</section>
+
+<!-- 7b. CẢM ƠN + ẢNH MỌI NGƯỜI -->
+<style>
+.thanks{background:#f3e6cc;color:var(--ink);padding:56px 0 48px;overflow:hidden;text-align:center}
+.thanks .hd{padding:0 22px 8px}
+.thanks h2{color:var(--red);font-size:clamp(24px,6.4vw,32px)}
+.thanks .row-l{font:600 13px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;color:var(--gold2);margin:18px 0 10px}
+.mq{display:flex;gap:12px;width:max-content;animation:mq var(--dur,40s) linear infinite;padding:4px 0}
+.mq.rev{animation-direction:reverse}
+.mq.still{animation:none;margin:0 auto;flex-wrap:wrap;justify-content:center;width:auto;padding:4px 22px}
+.thanks:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pol{width:120px;flex:none;background:#fffaf0;padding:6px 6px 26px;border-radius:4px;transform:rotate(var(--r));box-shadow:0 6px 16px #0003;position:relative}
+.pol .im{aspect-ratio:3/4;background:linear-gradient(135deg,#8f1424,#4a0711);overflow:hidden}
+.pol .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pol span{position:absolute;left:4px;right:4px;bottom:5px;text-align:center;font:600 12px "Be Vietnam Pro",sans-serif;color:#5a2a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<section class="thanks" id="thanks" hidden>
+  <div class="hd rv"><div class="kick"></div><h2>Mini Hippo chân thành cảm ơn các bạn đã đồng hành trong năm 2026</h2></div>
+  <div id="gKD" hidden><div class="row-l">PHÒNG KINH DOANH</div><div class="mq" id="mqKD"></div></div>
+  <div id="gCM" hidden><div class="row-l">PHÒNG CHUYÊN MÔN</div><div class="mq rev" id="mqCM"></div></div>
 </section>
 
 <!-- 8. SỔ LỜI CHÚC -->
@@ -485,8 +509,18 @@ $('openForm').addEventListener('submit', e => { e.preventDefault(); const n = ca
 let wishes = [];
 const drawWishes = () => { if (!wishes.length) return;
   $('wishList').innerHTML = wishes.map(w => `<div class="wish"><b>${esc(w.name)}</b><p>${esc(w.wish)}</p></div>`).join(''); };
+const imgUrl = id => `https://drive.google.com/thumbnail?id=${id}&sz=w400`;
+const polHTML = (p, i) => `<div class="pol" style="--r:${((i * 37) % 7) - 3}deg"><div class="im"><img alt="${esc(p.name)}" loading="lazy" src="${imgUrl(p.id)}" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/${p.id}=w400'"></div><span>${esc(p.name)}</span></div>`;
+const fillRow = (wrap, el, list) => { $(wrap).hidden = !list.length; if (!list.length) return;
+  const one = list.map(polHTML).join('');
+  if (list.length < 4) { el.classList.add('still'); el.innerHTML = one; }
+  else { el.classList.remove('still'); el.innerHTML = one + one; el.style.setProperty('--dur', Math.max(25, list.length * 4) + 's'); } };
+const drawGallery = g => { const ok = (g || []).filter(p => /^[\w-]+$/.test(p.id));
+  const kd = ok.filter(p => p.dept !== 'Phòng Chuyên môn'), cm = ok.filter(p => p.dept === 'Phòng Chuyên môn');
+  fillRow('gKD', $('mqKD'), kd); fillRow('gCM', $('mqCM'), cm); $('thanks').hidden = !ok.length; };
 const showStats = s => { if (!s) return; if (s.yes) $('count').textContent = `Đã có ${s.yes} người xác nhận tham dự. Còn bạn thì sao?`;
-  if (s.wishes) { wishes = s.wishes; drawWishes(); } };
+  if (s.wishes) { wishes = s.wishes; drawWishes(); }
+  if (s.gallery) drawGallery(s.gallery); };
 if (GAS) google.script.run.withSuccessHandler(showStats).getStats();
 else if (API) api({ action: 'stats' }).then(showStats).catch(() => {});
 

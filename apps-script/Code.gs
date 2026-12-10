@@ -6,7 +6,7 @@
 // Sheet nhận xác nhận. Để trống ('') nếu script được tạo từ chính sheet đó (Tiện ích mở rộng > Apps Script).
 const SHEET_ID = '1TjdT7rDwIetYuSXgmydyPMFQ3i-CpGNd4jLJSKPTVPE'; // RSVP Tất niên 2026 - Mini Hippo
 const TAB_NAME = 'RSVP TẤT NIÊN';
-const HEADERS = ['Thời gian', 'Họ tên', 'Phòng ban', 'Team / Bộ phận', 'Số điện thoại', 'Tham dự', 'Ghi chú', 'Lời chúc', 'Ảnh chân dung'];
+const HEADERS = ['Thời gian', 'Họ tên', 'Phòng ban', 'Team / Bộ phận', 'Số điện thoại', 'Tham dự', 'Ghi chú', 'Lời chúc', 'Ảnh chân dung', 'Ẩn ảnh trên thiệp', 'ID ảnh hiển thị'];
 const PHOTO_FOLDER_ID = '1SvVRXYnhjkDCR4PJj02i7yIAypDaiUTL'; // thư mục "Ảnh chân dung - Tất niên 2026" trên Drive
 const PHOTO_FOLDER = 'Ảnh chân dung - Tất niên 2026';       // dùng khi không mở được thư mục theo ID
 
@@ -50,7 +50,9 @@ function sheet_() {
   const head = sh.getRange(1, 1, 1, HEADERS.length);
   if (head.getValues()[0].join('|') !== HEADERS.join('|')) {
     head.setValues([HEADERS]).setFontWeight('bold').setBackground('#7d0f1c').setFontColor('#ffffff');
-    sh.setColumnWidth(HEADERS.length, 320);
+    sh.setColumnWidth(9, 320);
+    sh.getRange(2, 10, sh.getMaxRows() - 1, 1).insertCheckboxes();   // tick = ẩn ảnh người đó khỏi thiệp
+    sh.hideColumns(11);                                              // cột ID ảnh chỉ để script dùng
   }
   return sh;
 }
@@ -64,7 +66,7 @@ function photoRoot_() {
 
 // Lưu ảnh (base64 JPEG) vào thư mục con mang tên người điền, trả về link thư mục con
 function savePhotos_(name, phone, photos) {
-  if (!Array.isArray(photos) || !photos.length) return '';
+  if (!Array.isArray(photos) || !photos.length) return { url: '', showId: '' };
   if (photos.length > 5) throw new Error('Tối đa 5 ảnh');
   const root = photoRoot_();
   const folderName = String(name).replace(/^'/, '').replace(/[\\/:*?"<>|]/g, '').trim() || phone;
@@ -74,12 +76,16 @@ function savePhotos_(name, phone, photos) {
   let folder = find(folderName) || find(alt);
   if (!folder) folder = root.createFolder(root.getFoldersByName(folderName).hasNext() ? alt : folderName);
   folder.setDescription(phone);
+  let showId = '';
   photos.forEach((p, i) => {
     const bytes = Utilities.base64Decode(String(p && p.data || ''));
     if (!bytes.length || bytes.length > 8 * 1024 * 1024) throw new Error('Ảnh ' + (i + 1) + ' quá lớn hoặc bị lỗi');
-    folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', folderName + ' - ' + (i + 1) + '.jpg'));
+    const f = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', folderName + ' - ' + (i + 1) + '.jpg'));
+    if (i === 0) {   // ảnh đầu tiên được hiện trên thiệp → cho phép xem bằng link
+      try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); showId = f.getId(); } catch (e) {}
+    }
   });
-  return folder.getUrl();
+  return { url: folder.getUrl(), showId: showId };
 }
 
 // Chặn chuỗi bị Sheets hiểu thành công thức
@@ -107,10 +113,11 @@ function submitRsvp(d) {
       const phones = sh.getRange(2, 5, last - 1, 1).getDisplayValues().map(r => String(r[0]).replace(/^'/, ''));
       if (phones.indexOf(phone) > -1) throw new Error('Số điện thoại này đã xác nhận rồi. Nếu cần thay đổi, bạn nhắn Ban tổ chức nhé');
     }
-    const links = savePhotos_(name, phone, d.photos);
+    const saved = savePhotos_(name, phone, d.photos);
     const row = [new Date(), name, clean_(d.dept, 40), clean_(d.team, 60), "'" + phone, attend,  // dấu ' giữ số 0 đầu SĐT
-                  clean_(d.note, 200), clean_(d.wish, 300), links];
+                  clean_(d.note, 200), clean_(d.wish, 300), saved.url, false, saved.showId];
     sh.appendRow(row);
+    sh.getRange(sh.getLastRow(), 10).insertCheckboxes();
   } finally {
     lock.releaseLock();
   }
@@ -120,7 +127,7 @@ function submitRsvp(d) {
 function getStats() {
   const sh = sheet_();
   const last = sh.getLastRow();
-  if (last < 2) return { yes: 0, no: 0, wishes: [] };
+  if (last < 2) return { yes: 0, no: 0, wishes: [], gallery: [] };
   const v = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
   const yes = v.filter(r => r[5] === 'Tham dự').length;
   // 40 lời chúc mới nhất, chỉ gửi tên + lời chúc (không gửi SĐT)
@@ -128,5 +135,9 @@ function getStats() {
     .sort((a, b) => new Date(b[0]) - new Date(a[0]))
     .slice(0, 40)
     .map(r => ({ name: String(r[1]).replace(/^'/, ''), wish: String(r[7]).replace(/^'/, '') }));
-  return { yes: yes, no: v.length - yes, wishes: wishes };
+  // Ảnh cảm ơn: mỗi người 1 ảnh, bỏ người đã tick "Ẩn ảnh trên thiệp"
+  const gallery = v.filter(r => r[10] && r[9] !== true && /^[\w-]+$/.test(String(r[10])))
+    .map(r => ({ name: String(r[1]).replace(/^'/, ''), dept: String(r[2]), id: String(r[10]) }))
+    .slice(0, 300);
+  return { yes: yes, no: v.length - yes, wishes: wishes, gallery: gallery };
 }
