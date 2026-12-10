@@ -313,7 +313,12 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 .thanks{background:#f3e6cc;color:var(--ink);padding:56px 0 48px;overflow:hidden;text-align:center}
 .thanks .hd{padding:0 22px 8px}
 .thanks h2{color:var(--red);font-size:clamp(24px,6.4vw,32px)}
-.thanks .row-l{font:600 13px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;color:var(--gold2);margin:18px 0 10px}
+.thanks .row-l{display:flex;align-items:center;justify-content:center;gap:12px;font:700 italic clamp(19px,5vw,23px) "Playfair Display",Georgia,serif;color:var(--red);margin:26px 22px 12px;padding-block:2px}
+.thanks .row-l::before,.thanks .row-l::after{content:"";flex:0 1 70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.thanks .row-l::after{background:linear-gradient(90deg,var(--gold2),transparent)}
+.thanks .row-l i{font-style:normal;color:var(--gold2);font-size:12px}
+.thanks .tip{font-size:13px;color:var(--mute);margin:6px 22px 0;font-style:italic}
+.thanks.hold .mq{animation-play-state:paused}
 .mq{display:flex;gap:12px;width:max-content;animation:mq var(--dur,40s) linear infinite;padding:4px 0}
 .mq.rev{animation-direction:reverse}
 .mq.still{animation:none;margin:0 auto;flex-wrap:wrap;justify-content:center;width:auto;padding:4px 22px}
@@ -326,8 +331,9 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 </style>
 <section class="thanks" id="thanks" hidden>
   <div class="hd rv"><div class="kick"></div><h2>Mini Hippo chân thành cảm ơn các bạn đã đồng hành trong năm 2026</h2></div>
-  <div id="gKD" hidden><div class="row-l">PHÒNG KINH DOANH</div><div class="mq" id="mqKD"></div></div>
-  <div id="gCM" hidden><div class="row-l">PHÒNG CHUYÊN MÔN</div><div class="mq rev" id="mqCM"></div></div>
+  <div id="gKD" hidden><div class="row-l"><i>✦</i>Phòng Kinh Doanh<i>✦</i></div><div class="mq" id="mqKD"></div></div>
+  <div id="gCM" hidden><div class="row-l"><i>✦</i>Phòng Chuyên Môn<i>✦</i></div><div class="mq rev" id="mqCM"></div></div>
+  <p class="tip" id="tip">Chạm vào ảnh để dừng lại chụp màn hình, chạm lần nữa để ảnh chạy tiếp.</p>
 </section>
 
 <!-- 8. SỔ LỜI CHÚC -->
@@ -514,9 +520,11 @@ const polHTML = (p, i) => `<div class="pol" style="--r:${((i * 37) % 7) - 3}deg"
 const fillRow = (wrap, el, list) => { $(wrap).hidden = !list.length; if (!list.length) return;
   const one = list.map(polHTML).join('');
   if (list.length < 4) { el.classList.add('still'); el.innerHTML = one; }
-  else { el.classList.remove('still'); el.innerHTML = one + one; el.style.setProperty('--dur', Math.max(25, list.length * 4) + 's'); } };
+  else { el.classList.remove('still'); el.innerHTML = one + one; el.style.setProperty('--dur', Math.max(36, list.length * 6) + 's'); } };
+$('thanks').addEventListener('click', e => { if (e.target.closest('.mq')) $('thanks').classList.toggle('hold'); });
 const drawGallery = g => { const ok = (g || []).filter(p => /^[\w-]+$/.test(p.id));
-  const kd = ok.filter(p => p.dept !== 'Phòng Chuyên môn'), cm = ok.filter(p => p.dept === 'Phòng Chuyên môn');
+  const kd = ok.filter(p => p.dept !== 'Phòng Chuyên môn'); let cm = ok.filter(p => p.dept === 'Phòng Chuyên môn');
+  if (cm.length && cm.length < kd.length) cm = Array.from({ length: Math.ceil(kd.length / cm.length) * cm.length },(_, i) => cm[i % cm.length]); /* PCM ít hơn → lặp lại cho đủ hàng */
   fillRow('gKD', $('mqKD'), kd); fillRow('gCM', $('mqCM'), cm); $('thanks').hidden = !ok.length; };
 const showStats = s => { if (!s) return; if (s.yes) $('count').textContent = `Đã có ${s.yes} người xác nhận tham dự. Còn bạn thì sao?`;
   if (s.wishes) { wishes = s.wishes; drawWishes(); }
