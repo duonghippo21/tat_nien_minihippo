@@ -386,7 +386,7 @@ const CONFIG = {
   contactName: 'Thảo Nhi',
   contactPhone: '',
   contactFb: 'https://www.facebook.com/ThaoNhiMiniHippo',
-  apiUrl: 'https://script.google.com/macros/s/AKfycbxZHSy8XsRcUIFzp5xv9h1N2LoGzHVc-B9GFL6vmWROfUkO2gY2ku8374bblD88uattLA/exec',                      // link Apps Script /exec — dùng khi thiệp chạy trên Vercel
+  apiUrl: 'https://script.google.com/macros/s/AKfycbyWoEmp231qYi_FlKjJ-tNcdmrUE6DnqEEdcuVhdJP9R4zNkXKal7QIUUyjStkClYPlhw/exec',                      // link Apps Script /exec — dùng khi thiệp chạy trên Vercel
   program: [                       // [giờ, tiêu đề, mô tả]
     ['17:00', 'Đón khách', 'Check-in, chụp ảnh cá nhân và cùng team.'],
     ['17:45', 'Bắt đầu chương trình', 'Ổn định chỗ ngồi, khai mạc chương trình.'],
@@ -520,7 +520,8 @@ let wishes = [];
 const drawWishes = () => { if (!wishes.length) return;
   $('wishList').innerHTML = wishes.map(w => `<div class="wish"><b>${esc(w.name)}</b><p>${esc(w.wish)}</p></div>`).join(''); };
 const imgUrl = id => `https://drive.google.com/thumbnail?id=${id}&sz=w400`;
-const polHTML = (p, i) => `<div class="pol" style="--r:${((i * 37) % 7) - 3}deg"><div class="im"><img alt="${esc(p.name)}" loading="lazy" src="${imgUrl(p.id)}" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/${p.id}=w400'"></div><span>${esc(p.name)}</span></div>`;
+const short = n => { const w = String(n).trim().split(/\s+/); return w.length > 2 ? w.slice(-2).join(' ') : w.join(' '); }; /* tên dài → 2 từ cuối */
+const polHTML = (p, i) => `<div class="pol" style="--r:${((i * 37) % 7) - 3}deg"><div class="im"><img alt="${esc(p.name)}" loading="lazy" src="${imgUrl(p.id)}" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/${p.id}=w400'"></div><span>${esc(short(p.name))}</span></div>`;
 const fillRow = (wrap, el, list) => { $(wrap).hidden = !list.length; if (!list.length) return;
   const one = list.map(polHTML).join('');
   if (list.length < 4) { el.classList.add('still'); el.innerHTML = one; }
