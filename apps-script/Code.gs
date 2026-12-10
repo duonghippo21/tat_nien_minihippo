@@ -51,10 +51,18 @@ function sheet_() {
   if (head.getValues()[0].join('|') !== HEADERS.join('|')) {
     head.setValues([HEADERS]).setFontWeight('bold').setBackground('#7d0f1c').setFontColor('#ffffff');
     sh.setColumnWidth(9, 320);
-    sh.getRange(2, 10, sh.getMaxRows() - 1, 1).insertCheckboxes();   // tick = ẩn ảnh người đó khỏi thiệp
+    const n = lastRow_(sh);
+    if (n > 1) sh.getRange(2, 10, n - 1, 1).insertCheckboxes();      // tick = ẩn ảnh người đó khỏi thiệp
     sh.hideColumns(11);                                              // cột ID ảnh chỉ để script dùng
   }
   return sh;
+}
+
+// Dòng cuối có họ tên (cột B). Không dùng getLastRow vì ô tích / bảng thống kê bên phải làm sai.
+function lastRow_(sh) {
+  const v = sh.getRange(1, 2, sh.getMaxRows(), 1).getValues();
+  for (let i = v.length - 1; i >= 0; i--) if (String(v[i][0]).trim()) return i + 1;
+  return 1;
 }
 
 // Thư mục gốc chứa ảnh
@@ -108,7 +116,7 @@ function submitRsvp(d) {
   try {
     const sh = sheet_();
     // Mỗi SĐT chỉ xác nhận 1 lần, không cho gửi lại để sửa
-    const last = sh.getLastRow();
+    const last = lastRow_(sh);
     if (last > 1) {
       const phones = sh.getRange(2, 5, last - 1, 1).getDisplayValues().map(r => String(r[0]).replace(/^'/, ''));
       if (phones.indexOf(phone) > -1) throw new Error('Số điện thoại này đã xác nhận rồi. Nếu cần thay đổi, bạn nhắn Ban tổ chức nhé');
@@ -116,8 +124,10 @@ function submitRsvp(d) {
     const saved = savePhotos_(name, phone, d.photos);
     const row = [new Date(), name, clean_(d.dept, 40), clean_(d.team, 60), "'" + phone, attend,  // dấu ' giữ số 0 đầu SĐT
                   clean_(d.note, 200), clean_(d.wish, 300), saved.url, false, saved.showId];
-    sh.appendRow(row);
-    sh.getRange(sh.getLastRow(), 10).insertCheckboxes();
+    const at = last + 1;
+    if (at > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 50);
+    sh.getRange(at, 1, 1, row.length).setValues([row]);
+    sh.getRange(at, 10).insertCheckboxes();
   } finally {
     lock.releaseLock();
   }
@@ -126,9 +136,9 @@ function submitRsvp(d) {
 
 function getStats() {
   const sh = sheet_();
-  const last = sh.getLastRow();
+  const last = lastRow_(sh);
   if (last < 2) return { yes: 0, no: 0, wishes: [], gallery: [] };
-  const v = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
+  const v = sh.getRange(2, 1, last - 1, HEADERS.length).getValues().filter(r => String(r[1]).trim());
   const yes = v.filter(r => r[5] === 'Tham dự').length;
   // 40 lời chúc mới nhất, chỉ gửi tên + lời chúc (không gửi SĐT)
   const wishes = v.filter(r => String(r[7]).trim())
@@ -140,4 +150,30 @@ function getStats() {
     .map(r => ({ name: String(r[1]).replace(/^'/, ''), dept: String(r[2]), id: String(r[10]) }))
     .slice(0, 300);
   return { yes: yes, no: v.length - yes, wishes: wishes, gallery: gallery };
+}
+
+// CHẠY 1 LẦN trong trình soạn Apps Script (chọn hàm này > Chạy):
+// lấy ảnh đầu tiên của những người gửi trước khi có mục ảnh cảm ơn, ghi ID vào cột K để hiện trên thiệp.
+function capNhatAnhCu() {
+  const sh = sheet_();
+  const last = lastRow_(sh);
+  if (last < 2) return;
+  const v = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
+  let done = 0;
+  v.forEach((r, i) => {
+    if (!r[8] || String(r[10]).trim()) return;                 // không có thư mục ảnh, hoặc đã có ID
+    const m = String(r[8]).match(/folders\/([\w-]+)/);
+    if (!m) return;
+    try {
+      const files = [], it = DriveApp.getFolderById(m[1]).getFiles();
+      while (it.hasNext()) files.push(it.next());
+      if (!files.length) return;
+      files.sort((a, b) => a.getName().localeCompare(b.getName(), 'vi', { numeric: true }));
+      const f = files.find(x => / - 1\.jpg$/i.test(x.getName())) || files[0];
+      f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      sh.getRange(i + 2, 11).setValue(f.getId());
+      done++;
+    } catch (e) { Logger.log('Dòng ' + (i + 2) + ': ' + e); }
+  });
+  Logger.log('Đã cập nhật ảnh cho ' + done + ' người');
 }
