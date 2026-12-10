@@ -310,11 +310,11 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 
 <!-- 7b. CẢM ƠN + ẢNH MỌI NGƯỜI -->
 <style>
-.thanks{background:#f3e6cc;color:var(--ink);padding:56px 0 48px;overflow:hidden;text-align:center}
+.thanks{background:#fff;color:var(--ink);padding:56px 0 48px;overflow:hidden;text-align:center}
 .thanks .hd{padding:0 22px 8px}
 .thanks h2{color:var(--red);font-size:clamp(24px,6.4vw,32px)}
-.thanks .row-l{display:flex;align-items:center;justify-content:center;gap:12px;font:700 italic clamp(19px,5vw,23px) "Playfair Display",Georgia,serif;color:var(--red);margin:26px 22px 12px;padding-block:2px}
-.thanks .row-l::before,.thanks .row-l::after{content:"";flex:0 1 70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.thanks .row-l{display:flex;align-items:center;justify-content:center;gap:12px;font:700 italic clamp(19px,5vw,23px) "Playfair Display",Georgia,serif;color:var(--red);margin:26px 16px 12px;padding-block:2px;white-space:nowrap}
+.thanks .row-l::before,.thanks .row-l::after{content:"";flex:0 1 70px;min-width:14px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
 .thanks .row-l::after{background:linear-gradient(90deg,var(--gold2),transparent)}
 .thanks .row-l i{font-style:normal;color:var(--gold2);font-size:12px}
 .thanks .tip{font-size:13px;color:var(--mute);margin:6px 22px 0;font-style:italic}
@@ -338,6 +338,10 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 
 <!-- 8. SỔ LỜI CHÚC -->
 <style>
+.wishes{background:var(--red);color:#fff}
+.wishes h2{color:#fff}
+.wishes .wish{border-color:var(--gold2);color:var(--ink)}
+.wishes .empty{color:#f6e1b0;border-color:#e5c06b88}
 .wishes .list{display:grid;gap:12px;margin-top:18px;max-height:440px;overflow-y:auto;padding-right:4px}
 .wish{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .wish b{display:block;color:var(--gold2);font-size:15px}
@@ -351,7 +355,7 @@ input::placeholder,textarea::placeholder{color:#4a4a4a;opacity:1}
 
 <!-- 9. CHÂN TRANG -->
 <style>
-.foot{background:#f3e6cc;color:var(--ink);padding:48px 22px 90px}
+.foot{background:#fff;color:var(--ink);padding:48px 22px 90px}
 .foot h3{font-size:30px;font-weight:900;margin-bottom:6px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0}
 .foot nav a{color:var(--red);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
