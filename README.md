@@ -39,5 +39,6 @@ Thư mục `quay-so/`, chạy tại https://tatnienminihippo.vercel.app/quay-so 
 
 - Tên giải, biệt danh, số lượng, tên khách theo số: sửa trong nút **Cài đặt danh sách** ngay trên game. Thay đổi và số đã trúng lưu trên trình duyệt của máy đó, không dùng chung giữa các máy.
 - Giá trị mặc định nằm ở `PRIZES` trong `quay-so/index.html`. Mỗi dòng trong `ds` là một phần quà: `biệt danh | câu vui`, dòng thứ mấy thì mặc bộ giáp thứ mấy trong `SETS`. Trúng nhiều hơn số dòng thì xoay vòng lại từ dòng đầu.
+- Số trên vòng xếp lộn xộn, mỗi lần mở trang một kiểu (hàm `order`); mọi số còn lại vẫn có cơ hội như nhau.
 - Tập dượt xong thì bấm **Đặt lại lượt quay từ đầu** (bấm hai lần) để xóa các số đã trúng.
 - `sw.js` giữ sẵn game trong máy: mở một lần khi có mạng, sau đó mất mạng vẫn chạy.

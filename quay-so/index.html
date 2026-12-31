@@ -172,7 +172,7 @@ const SEG=['#ffcb45','#1b49da','#0a2690','#2f6cff','#0d3f96'];
 let S={prizes:PRIZES,cur:0,win:[],out:[],N:100,skip:'',who:'',snd:true};
 let mode='idle',p=0,v=2,lvl=2,ph=0,cam=0,zoom=0,modeT=0,stop=null,won=null,shake=0,W=1280,H=512,last=0,tick=-1,nextBoom=0,test=false,named=false,kick=0,flash=0,ring=null,pop=null,beatN=0,beatT=0,heart=0,spinT=0;
 let bits=[],dust=[],fire=[];
-const mod=(a,n)=>((a%n)+n)%n,numAt=q=>mod(Math.round(q),S.N)+1,pad=n=>String(n).padStart(3,'0');
+const mod=(a,n)=>((a%n)+n)%n,numAt=q=>order()[mod(Math.round(q),S.N)],pad=n=>String(n).padStart(3,'0');
 const lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let outSet=new Set();
@@ -187,6 +187,14 @@ const left=i=>S.prizes[i].sl-S.win.filter(w=>w.g===i).length;
 
 /* ---------- Bốc số: máy tự chọn, người bấm không canh được ---------- */
 function randInt(n){const lim=Math.floor(4294967296/n)*n,b=new Uint32Array(1);do crypto.getRandomValues(b);while(b[0]>=lim);return b[0]%n}
+/* số trên vòng xếp lộn xộn, mỗi lần mở game một kiểu; hai ô cạnh nhau không gần số nhau, không trùng hàng đơn vị */
+let ORD=[];
+function order(){
+ if(ORD.length===S.N)return ORD;
+ const N=S.N,gap=Math.min(8,Math.floor(N/6)),far=(a,b)=>Math.abs(a-b)>=gap&&(N<40||a%10!==b%10);
+ for(let k=0;k<300;k++){const rest=Array.from({length:N},(_,i)=>i+1),o=[];
+  while(rest.length){const ok=rest.map((x,i)=>i).filter(i=>(!o.length||far(rest[i],o[o.length-1]))&&(rest.length>1||far(rest[i],o[0])));if(!ok.length&&k<299)break;o.push(...rest.splice(ok.length?ok[randInt(ok.length)]:0,1))}
+  if(o.length===N)return ORD=o}}
 function planStop(){
  const v0=Math.max(v,SPEED[0]),from=Math.ceil(p+1.4*v0);let span=Math.min(S.N,Math.round(4.2*v0)),ok;
  for(;;){ok=[];for(let q=from;q<from+span;q++)if(!outSet.has(numAt(q)))ok.push(q);if(ok.length||span>=S.N)break;span=Math.min(S.N,span*2)}
@@ -237,7 +245,7 @@ function main(){
  else if(mode==='win'){if(!named)return;won=null;bits=[];$('res').classList.remove('go');go('idle')}}
 function gear(d){if(mode!=='run')return;const n=Math.max(0,Math.min(SPEED.length-1,lvl+d));if(n===lvl)return;lvl=n;kick=d>0?1:.3;pop={s:d>0?'NHANH HƠN!':'CHẬM LẠI…',t:0,c:LC[n]};tone(d>0?400:620,.25,.2,'square',0,d>0?1300:240);if(d>0)boom(.2,.4,2200);ui()}
 function land(){
- const n=numAt(p);p=n-1;won={n,g:S.cur,v:test?tries[S.cur]++:nextV(S.cur)};if(!test){S.win.push(won);save()}shake=1;flash=1;ring={t:0};kick=1.2;boom(.5,1,500);boom(.3,.4,3000);go('shake')}
+ const n=numAt(p);p=mod(Math.round(p),S.N);won={n,g:S.cur,v:test?tries[S.cur]++:nextV(S.cur)};if(!test){S.win.push(won);save()}shake=1;flash=1;ring={t:0};kick=1.2;boom(.5,1,500);boom(.3,.4,3000);go('shake')}
 function reveal(){
  const who=nameOf(won.n);named=false;
  $('rNum').textContent=pad(won.n);$('rWho').textContent=who;$('rWho').hidden=!who;
@@ -299,9 +307,9 @@ function wheel(cx,G,R,t,floor,col){
  c.fillStyle='#5a3200';c.beginPath();c.arc(0,R*.02,R*1.012,0,TAU);c.fill();c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,TAU);c.fill();
  c.textAlign='right';c.textBaseline='middle';const half=S.N/2,todo=[];
  for(let k=-Math.floor(half);k<half;k++){
-  const n=mod(at+k,S.N)+1,q=(at+k-p)*a-Math.PI/2,sy=Math.sin(q);if(sy>0&&cy+sy*hub>Math.min(H,floor))continue;
-  const hit=lit&&k===0,used=outSet.has(n)&&!hit,gold=n%5===0;
-  c.fillStyle=hit?(mode==='win'||Math.sin(t*22)>0?'#fff':'#ee2f3d'):used?'#56649a':gold?SEG[0]:SEG[n%5];
+  const i=mod(at+k,S.N)+1,n=numAt(at+k),q=(at+k-p)*a-Math.PI/2,sy=Math.sin(q);if(sy>0&&cy+sy*hub>Math.min(H,floor))continue;
+  const hit=lit&&k===0,used=outSet.has(n)&&!hit,gold=i%5===0;
+  c.fillStyle=hit?(mode==='win'||Math.sin(t*22)>0?'#fff':'#ee2f3d'):used?'#56649a':gold?SEG[0]:SEG[i%5];
   c.beginPath();c.moveTo(0,0);c.arc(0,0,r,q-a/2,q+a/2);c.fill();todo.push([n,q,hit,used,gold])}
  g=c.createRadialGradient(0,0,hub,0,0,r);g.addColorStop(0,'rgba(3,7,50,.62)');g.addColorStop(.6,'rgba(3,7,50,.12)');g.addColorStop(.93,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(3,7,50,.45)');c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
  for(const[n,q,hit,used,gold]of todo){const fs=hit?f1*1.1:lerp(gold?f5:f1,f1,gold?few:1);if(!gold&&!hit&&few<=0)continue;
