@@ -1,5 +1,5 @@
 /* Mở game một lần khi có mạng, những lần sau mất mạng vẫn chạy được. Có mạng thì luôn lấy bản mới nhất. */
-const KHO = 'quay-so-v2';
+const KHO = 'quay-so-v3';
 const TRANG = new URL('/quay-so', location.origin).href;
 const TEP = ['run.webp', 'front.webp', 'logo.webp',
   'dong.webp', 'viking.webp', 'samurai.webp', 'lactuong.webp', 'robot.webp',
