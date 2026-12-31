@@ -32,3 +32,11 @@ Mỗi lần push lên nhánh `main`, Vercel tự deploy lại.
 ## Sửa nội dung
 
 Mọi nội dung hay đổi (giờ, địa điểm, ảnh, nhạc, timeline, cột mốc, liên hệ) nằm trong `CONFIG` ở đầu thẻ `<script>` cuối `index.html`. Ảnh và nhạc cần link `https://` công khai; ảnh trên Google Drive dùng dạng `https://lh3.googleusercontent.com/d/<ID ảnh>`.
+
+## Game Vòng quay Hà Mã
+
+Thư mục `quay-so/`, chạy tại https://tatnienminihippo.vercel.app/quay-so (khổ slide LED 1280 × 512, tự phóng vừa màn hình).
+
+- Tên giải, biệt danh, số lượng, tên khách theo số: sửa trong nút **Cài đặt danh sách** ngay trên game. Thay đổi và số đã trúng lưu trên trình duyệt của máy đó, không dùng chung giữa các máy.
+- Giá trị mặc định nằm ở `PRIZES` trong `quay-so/index.html`.
+- `sw.js` giữ sẵn game trong máy: mở một lần khi có mạng, sau đó mất mạng vẫn chạy.
